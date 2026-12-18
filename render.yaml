@@ -1,0 +1,16 @@
+# Render.com blueprint: one Docker web service. The database is Supabase (hosted PostgreSQL), created separately in the Supabase dashboard.
+services:
+  - type: web
+    name: ldts
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: DATABASE_URL, sync: false }              # Supabase transaction-pooler string (port 6543)
+      - { key: MIGRATION_DATABASE_URL, sync: false }    # Supabase session-pooler / direct string (port 5432)
+      - { key: SUPABASE_URL, sync: false }              # https://<project-ref>.supabase.co  (uploads go to a private bucket)
+      - { key: SUPABASE_SERVICE_ROLE_KEY, sync: false } # secret: server-side only
+      - { key: SUPABASE_BUCKET, value: ldts-private }
+      - { key: APP_URL, sync: false }                   # e.g. https://ldts.onrender.com

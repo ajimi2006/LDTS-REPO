@@ -1,0 +1,17 @@
+{
+  "name": "ldts",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Loan and Debt Tracking System - monorepo (Python/FastAPI backend + React web, Supabase PostgreSQL)",
+  "scripts": {
+    "install:all": "node scripts/setup.mjs",
+    "dev:server": "node scripts/py.mjs -m uvicorn app.main:app --reload --port 4000",
+    "dev:web": "npm --prefix web run dev",
+    "migrate": "node scripts/py.mjs -m app.migrate",
+    "seed": "node scripts/py.mjs -m app.seed",
+    "build": "npm --prefix web run build",
+    "start": "node scripts/py.mjs -m uvicorn app.main:app --host 0.0.0.0 --port 4000",
+    "test": "node scripts/py.mjs -m pytest -q",
+    "e2e": "bash e2e/run.sh"
+  }
+}

@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-paper; }
+  input, select, textarea { @apply text-base sm:text-sm; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 min-h-[40px]; }
+  .btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900; }
+  .btn-secondary { @apply btn border border-ink-200 bg-white text-ink hover:bg-ink-100; }
+  .btn-danger { @apply btn bg-red-700 text-white hover:bg-red-800; }
+  .btn-ghost { @apply btn text-ink-500 hover:bg-ink-100; }
+  .input { @apply w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-ink placeholder:text-ink-300 focus:border-brand-500 min-h-[40px]; }
+  .card { @apply rounded-xl border border-ink-100 bg-white shadow-card; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-500; }
+  .num { @apply font-display tabular-nums; }
+  th { @apply whitespace-nowrap px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-500; }
+  td { @apply px-4 py-3 text-sm; }
+}
